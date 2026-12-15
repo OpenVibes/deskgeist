@@ -46,5 +46,6 @@ APPS = [
     _a("pingset", "Pingset", "Your chats and calls: read and send messages.", "#14B8A6", 8850, "psk_"),
     _a("daytrail", "Daytrail", "What got made each day, and who or which agent made it.", "#E3C08D", 8940, "dtk_"),
     _a("hookmill", "Hookmill", "Post ideas, drafts and a calendar from the day's work.", "#EDE35B", 8930, "hmk_"),
+    _a("texloft", "Texloft", "Your LaTeX documents: search, read, edit and build them.", "#9ADCF0", 8950, "txk_"),
     _a("idlebeat", "Idlebeat", "Your coding agents: send them notes and files.", "#C6F36B", 8840, ""),
 ]
