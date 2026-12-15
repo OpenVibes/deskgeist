@@ -1,0 +1,14 @@
+# Optional: live GPU memory, load and temperature in the app. Needs the NVIDIA container toolkit. Deskgeist only
+# reads nvidia-smi; the models themselves run in Ollama. Turn it on with this line in server/.env:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.gpu.yml
+services:
+  api:
+    environment:
+      NVIDIA_DRIVER_CAPABILITIES: utility
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu, utility]

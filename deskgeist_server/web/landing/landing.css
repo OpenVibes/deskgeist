@@ -1,0 +1,14 @@
+body.land { overflow-y: auto; height: auto; min-height: 100%; }
+.lhead { display: flex; justify-content: space-between; align-items: center; max-width: 1120px; margin: 0 auto; padding: 18px 24px; }
+.land main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.first { display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 7vh 0 60px; }
+.first h1 { font-size: clamp(46px, 9vw, 104px); line-height: .95; letter-spacing: -.045em; font-weight: 750; }
+.first h1 em { font-style: normal; position: relative; white-space: nowrap; } .first h1 em::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: -.04em; height: .085em; border-radius: 1em; background: var(--green); transform-origin: left; animation: lay .6s .35s var(--ease) both; }
+@keyframes lay { from { transform: scaleX(0); } }
+.first .lead { font-size: 19px; line-height: 1.5; margin: 30px auto 24px; max-width: 54ch; } .btn.big { min-height: 48px; padding: 0 24px; font-size: 16.5px; border-radius: 9px; }
+.scene { margin-top: 56px; text-align: left; width: min(760px, 100%); } .scene .composer { min-height: 66px; cursor: default; display: flex; align-items: center; } .typed { font-size: 18px; min-height: 28px; } .typed i { display: inline-block; width: 2px; height: 1.1em; background: var(--green); vertical-align: -.18em; margin-left: 2px; animation: pulse 1s steps(2) infinite; }
+.scene .den { height: 252px; align-items: flex-end; } .seat { flex: none; } .scene .nest { justify-content: flex-start; padding-top: 2px; gap: 11px; overflow: hidden; } .scene .nest > * { animation: rise .3s var(--ease); } .scene .tool .head { cursor: default; } .scene .tool.ask .row { pointer-events: none; } .scene .tool.ask { padding: 11px 14px; gap: 9px; } .scene .btn.hit { transform: scale(.94); background: #FFF9EA; }
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 64px; padding: 30px 0 80px; } .facts article { border-top: 1px solid var(--line2); padding: 24px 0 34px; } .facts h2 { font-size: 25px; letter-spacing: -.02em; margin-bottom: 10px; } .facts p { color: var(--mut); font-size: 16.5px; line-height: 1.55; max-width: 50ch; }
+@supports (animation-timeline: view()) { .facts article { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; } }
+.land footer { border-top: 1px solid var(--line); padding: 24px; text-align: center; color: var(--faint); font-size: 14px; }
+@media (max-width: 760px) { .facts { grid-template-columns: 1fr; } .first { padding-top: 4vh; } .scene .den { height: 300px; } .scene .big { width: 76px; height: 76px; } .first .lead { font-size: 17px; } }

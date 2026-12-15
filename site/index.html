@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deskgeist · The mind under your desk.</title>
+  <meta name="description" content="A self-hosted chat for the AI models on your own computer. Loads and unloads them on your GPU, connects your apps through MCP, and asks before anything is changed.">
+  <meta name="theme-color" content="#0B0E0C">
+  <meta property="og:title" content="Deskgeist · The mind under your desk.">
+  <meta property="og:description" content="Self-hosted chat for local AI models with Ollama, MCP connectors, and explicit approval before any app is changed. Web, Mac and Android.">
+  <meta property="og:image" content="https://openvibes.github.io/deskgeist/assets/og.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Deskgeist home">
+        <img src="assets/icon.svg" alt="" width="30" height="30">
+        <span>Deskgeist</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#film">Film</a>
+        <a href="#features">Features</a>
+        <a href="#screens">Screens</a>
+        <a href="#how">How it works</a>
+        <a href="#install">Install</a>
+      </nav>
+      <a class="gh" href="https://github.com/OpenVibes/deskgeist" aria-label="Deskgeist on GitHub">
+        <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero" aria-label="Introduction">
+      <canvas id="underdesk" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="pill"><span class="live-dot" aria-hidden="true"></span>Open source · self-hosted · v0.1.0</p>
+          <h1>
+            <span class="h-line">The <span class="swap-wrap"><span id="swap-word">mind</span></span></span>
+            <span class="h-line">under your <span class="desk-end"><em class="desk-word">desk</em>.</span></span>
+          </h1>
+          <p class="lede">A self-hosted chat for the AI models on your own computer. It loads and unloads them on your GPU, connects your apps through MCP, and asks before anything is changed.</p>
+          <div class="ctas">
+            <a class="btn primary" href="https://github.com/OpenVibes/deskgeist/releases/latest/download/Deskgeist-mac.dmg">Download for Mac</a>
+            <a class="btn" href="https://github.com/OpenVibes/deskgeist/releases/latest/download/Deskgeist-android.apk">Android APK</a>
+            <a class="btn ghost" href="#install">Install a server →</a>
+          </div>
+          <p class="hero-note">One Docker container next to Ollama · Web, Mac &amp; Android · MIT</p>
+        </div>
+
+        <div class="mock-wrap" aria-label="Interactive preview of a Deskgeist approval card">
+          <div class="mock" id="hero-mock">
+            <div class="mock-top">
+              <div class="mock-brand">
+                <img src="assets/icon.svg" alt="" width="18" height="18">
+                <span>Deskgeist</span>
+              </div>
+              <span class="mock-url">my-server:8920/app/</span>
+              <div class="mock-gpu" title="Local model loaded on GPU">
+                <svg class="mini-ghost" id="mock-top-ghost" viewBox="10 4 90 92" width="16" height="16" aria-hidden="true">
+                  <path fill="#F1E9D6" d="M50 12 C32 12 20 25 20 43 L20 79 C20 86 27 88 31 83 C35 78 40 79 43 84 C47 90 54 90 58 84 C61 79.5 65 79 69 82.5 C75 88 86 88 91 79 C92.5 76 89.5 74.5 87 76 C83 78 80 75 80 69 L80 43 C80 25 68 12 50 12 Z"/>
+                  <ellipse cx="40" cy="43" rx="5.4" ry="7.6" fill="#0B0E0C"/>
+                  <ellipse cx="60" cy="43" rx="5.4" ry="7.6" fill="#0B0E0C"/>
+                </svg>
+                <span>Qwen3.5 9B</span>
+                <span class="vram-bar" aria-hidden="true"><i></i></span>
+              </div>
+            </div>
+
+            <div class="mock-chat">
+              <div class="mock-user">Make a packing list page in my notes</div>
+
+              <div class="mock-reply">
+                <div class="mock-avatar">
+                  <svg class="ghost-svg" id="mock-ghost" data-state="approval" viewBox="10 4 90 92" width="28" height="28" aria-hidden="true">
+                    <g class="g-all">
+                      <path class="g-body" d="M50 12 C32 12 20 25 20 43 L20 79 C20 86 27 88 31 83 C35 78 40 79 43 84 C47 90 54 90 58 84 C61 79.5 65 79 69 82.5 C75 88 86 88 91 79 C92.5 76 89.5 74.5 87 76 C83 78 80 75 80 69 L80 43 C80 25 68 12 50 12 Z"/>
+                      <g class="g-look">
+                        <g class="g-open">
+                          <ellipse cx="40" cy="43" rx="5.4" ry="7.6"/>
+                          <ellipse cx="60" cy="43" rx="5.4" ry="7.6"/>
+                        </g>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="mock-col" id="mock-stage" aria-live="polite">
+                  <div class="ask-card" id="ask-card">
+                    <div class="ask-head">
+                      <span class="app-sq" aria-hidden="true"></span>
+                      <span><b>Paperloft</b> wants to run <b>Create page</b></span>
+                    </div>
+                    <dl class="ask-args">
+                      <dt>Title</dt>
+                      <dd>Packing list</dd>
+                      <dt>Parent</dt>
+                      <dd>Trips</dd>
+                      <dt>Body</dt>
+                      <dd>## Clothes
+- 4 shirts
+- rain jacket
+
+## Camera
+- battery</dd>
+                    </dl>
+                    <div class="ask-actions">
+                      <button type="button" class="mbtn pri" id="btn-allow">Allow</button>
+                      <button type="button" class="mbtn" id="btn-chat">Allow in this chat</button>
+                      <button type="button" class="mbtn ghost" id="btn-deny">Don't</button>
+                    </div>
+                  </div>
+                  <p class="ask-wait" id="ask-wait">Waiting for your OK · <span class="try-hint">try pressing Allow or Don't</span></p>
+
+                  <div class="mock-outcome" id="mock-outcome" hidden>
+                    <div class="tool-done" id="tool-done">
+                      <span class="app-sq" aria-hidden="true"></span>
+                      <span class="tool-label"><b>Paperloft</b> Create page</span>
+                      <span class="tool-meta" id="tool-meta">0.1 s</span>
+                    </div>
+                    <p class="outcome-text" id="outcome-text"></p>
+                    <div class="outcome-foot">
+                      <span class="outcome-stats" id="outcome-stats"></span>
+                      <button type="button" class="replay-btn" id="btn-replay">Try the other choice ↺</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mock-composer" aria-hidden="true">
+              <span class="mock-placeholder">Write to the ghost...</span>
+              <span class="mock-meta"><i class="plug-dot"></i> 3 apps · 16k ctx</span>
+            </div>
+          </div>
+          <div class="desk-legs" aria-hidden="true"><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="film-section reveal" id="film" aria-label="Launch film">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Launch film</p>
+          <h2>Sixty seconds under the desk.</h2>
+          <p class="sub">Models waking up on local VRAM, connectors asking before they write, and the same chat carried to a phone.</p>
+        </div>
+        <div class="film-frame">
+          <video controls preload="none" playsinline poster="assets/film-poster.jpg">
+            <source src="https://github.com/OpenVibes/deskgeist/releases/latest/download/Deskgeist_demo.mp4" type="video/mp4">
+            Your browser does not support embedded video. <a href="https://github.com/OpenVibes/deskgeist/releases/latest/download/Deskgeist_demo.mp4">Download the demo film</a>.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee" aria-label="Works with">
+      <div class="track">
+        <ul>
+          <li>Ollama</li><li>Qwen 3.5</li><li>Gemma 4</li><li>Llama 3.2</li><li>DeepSeek R1</li><li>Hugging Face GGUF</li><li>Streamable MCP</li><li>OpenAI /v1 API</li><li>Claude Code</li><li>Docker Compose</li><li>NVIDIA GPU</li><li>Tailscale</li><li>WireGuard</li><li>macOS 14+</li><li>Android 10+</li><li>FastAPI + SQLite</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>Ollama</li><li>Qwen 3.5</li><li>Gemma 4</li><li>Llama 3.2</li><li>DeepSeek R1</li><li>Hugging Face GGUF</li><li>Streamable MCP</li><li>OpenAI /v1 API</li><li>Claude Code</li><li>Docker Compose</li><li>NVIDIA GPU</li><li>Tailscale</li><li>WireGuard</li><li>macOS 14+</li><li>Android 10+</li><li>FastAPI + SQLite</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="stats reveal" aria-label="Deskgeist in numbers">
+      <div class="wrap stats-grid">
+        <div class="stat">
+          <b data-count="0">0</b>
+          <span>prompts leave your machine, unless you add a cloud key yourself.</span>
+        </div>
+        <div class="stat">
+          <b data-count="42" data-suffix=" tok/s">42 tok/s</b>
+          <span>on a laptop RTX 4060 with Qwen3.5 9B in 6.0 GB of GPU memory.</span>
+        </div>
+        <div class="stat">
+          <b data-count="21">21</b>
+          <span>model, sampling and behaviour knobs — global, per model, or per chat.</span>
+        </div>
+        <div class="stat">
+          <b data-count="5">5</b>
+          <span>MCP tools at <code>/mcp</code>, plus an OpenAI-compatible <code>/v1</code> endpoint.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="features" aria-label="Features">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">What you get</p>
+          <h2>Local models, with manners.</h2>
+          <p class="sub">Your GPU runs the model, your server keeps the chat, and your apps stay untouched until you press Allow.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4M11 10v4M15 10h2v4h-2z"/></svg>
+            </div>
+            <h3>Wakes on cue, sleeps when done</h3>
+            <p>See every model Ollama has, what it can do (vision, tools, thinking) and whether it fits your card. Pull GGUFs from Hugging Face with live speed and ETA.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Reads freely, asks to write</h3>
+            <p>Connect any HTTP MCP server. Read-only tools default to Allow; changing tools default to Ask, showing every argument with Allow, this chat, always, or Don't.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114.9-4M20 12a8 8 0 01-14.9 4"/><path d="M19 4v4h-4M5 20v-4h4"/></svg>
+            </div>
+            <h3>Answers outlive the tab</h3>
+            <p>Generation runs on the server and streams to every open device. Lock your phone or close your laptop, and the finished reply waits when you return.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="17" r="2"/></svg>
+            </div>
+            <h3>Every knob, clear inheritance</h3>
+            <p>Context window (16k default), GPU layers, batch size, keep-alive, temperature, Min P, seed and stop words. Save presets and see which level each value came from.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="10" rx="2"/><path d="M7 18h5"/><rect x="15" y="10" width="6" height="10" rx="1.5"/></svg>
+            </div>
+            <h3>Web, Mac and Android</h3>
+            <p>Open <code>/app/</code> in any browser, summon a quick question on macOS with <code>⌥ Space</code>, or approve a tool call straight from an Android notification.</p>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>
+            </div>
+            <h3>Lends its GPU to your tools</h3>
+            <p>Mint scoped <code>dgk_</code> keys for the OpenAI-compatible <code>/v1</code> API or the <code>/mcp</code> server so editors, scripts and Claude Code share the model that is already awake.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="screens" aria-label="Screens">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Screens</p>
+          <h2>One ghost, seven views.</h2>
+          <p class="sub">From the desk composer to per-tool policies and native Android notifications.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Choose a screen">
+          <button type="button" role="tab" id="tab-approval" aria-selected="true" aria-controls="panel-desktop" data-shot="approval">Approval</button>
+          <button type="button" role="tab" id="tab-home" aria-selected="false" aria-controls="panel-desktop" data-shot="home">New chat</button>
+          <button type="button" role="tab" id="tab-models" aria-selected="false" aria-controls="panel-desktop" data-shot="models">Models</button>
+          <button type="button" role="tab" id="tab-connector" aria-selected="false" aria-controls="panel-desktop" data-shot="connector">Connectors</button>
+          <button type="button" role="tab" id="tab-answer" aria-selected="false" aria-controls="panel-desktop" data-shot="answer">Tool answer</button>
+          <button type="button" role="tab" id="tab-settings" aria-selected="false" aria-controls="panel-desktop" data-shot="settings">Chat settings</button>
+          <button type="button" role="tab" id="tab-phone" aria-selected="false" aria-controls="panel-phone" data-shot="phone">Android</button>
+        </div>
+
+        <div class="shot-stage" id="panel-desktop" role="tabpanel" aria-labelledby="tab-approval">
+          <figure class="shot-figure is-active" data-panel="approval">
+            <img src="assets/shots/approval.webp" width="1920" height="1200" alt="A chat in Deskgeist where Paperloft wants to create a Packing list page under Trips, showing every field and the buttons Allow, Allow in this chat, Always allow, and Don't">
+            <figcaption>Before a connector changes anything, Deskgeist pauses and shows the exact arguments.</figcaption>
+          </figure>
+          <figure class="shot-figure" data-panel="home" hidden>
+            <img src="assets/shots/home.webp" width="1920" height="1200" loading="lazy" alt="Deskgeist new chat screen: the message box forms a green desk with the ghost waiting underneath beside four suggested prompts">
+            <figcaption>The composer is the green desk; the ghost underneath tells you which model is awake and how much context is free.</figcaption>
+          </figure>
+          <figure class="shot-figure" data-panel="models" hidden>
+            <img src="assets/shots/models.webp" width="1920" height="1200" loading="lazy" alt="Deskgeist models page showing 6.0 GB of 8.6 GB GPU memory used, five installed models with Wake and Put to sleep buttons, and a Hugging Face search box">
+            <figcaption>Live VRAM usage, capabilities at a glance, Wake / Put to sleep controls, and Hugging Face GGUF search.</figcaption>
+          </figure>
+          <figure class="shot-figure" data-panel="connector" hidden>
+            <img src="assets/shots/connector.webp" width="1920" height="1200" loading="lazy" alt="Paperloft connector settings showing its token cost and Allow, Ask, or Off switches for Search notes, Read page, Create page, and Delete page">
+            <figcaption>Each connector counts its token footprint and lets you set Allow, Ask, or Off per tool.</figcaption>
+          </figure>
+          <figure class="shot-figure" data-panel="answer" hidden>
+            <img src="assets/shots/answer.webp" width="1920" height="1200" loading="lazy" alt="A completed answer in Deskgeist after calling WebYard List sites, rendering an uptime table with four apps and showing 43 tok/s and 880 / 16k context used">
+            <figcaption>Read-only tools run quietly in milliseconds and fold above the answer, with an honest context meter top-right.</figcaption>
+          </figure>
+          <figure class="shot-figure" data-panel="settings" hidden>
+            <img src="assets/shots/settings.webp" width="1920" height="1200" loading="lazy" alt="Chat settings drawer open alongside a chat, showing presets, 4k to 128k context window buttons, GPU layers, prompt batch size, and CPU threads">
+            <figcaption>Override presets, context window, GPU layers, or sampling for one chat without touching your defaults.</figcaption>
+          </figure>
+        </div>
+
+        <div class="phone-stage" id="panel-phone" role="tabpanel" aria-labelledby="tab-phone" hidden>
+          <div class="phones-row">
+            <figure class="phone-card">
+              <div class="phone-bezel">
+                <img src="assets/shots/phone-home.webp" width="582" height="1300" loading="lazy" alt="Deskgeist Android app new chat screen with the green desk composer and ghost underneath">
+              </div>
+              <figcaption>The same green desk in your pocket.</figcaption>
+            </figure>
+            <figure class="phone-card">
+              <div class="phone-bezel">
+                <img src="assets/shots/phone-approval.webp" width="582" height="1300" loading="lazy" alt="Deskgeist Android app approval card asking to create a Packing list page in Paperloft">
+              </div>
+              <figcaption>Approve or refuse writes right from the phone.</figcaption>
+            </figure>
+            <figure class="phone-card">
+              <div class="phone-bezel">
+                <img src="assets/shots/phone-answer.webp" width="582" height="1300" loading="lazy" alt="Deskgeist Android app showing a WebYard uptime table answer with 43 tok/s stats">
+              </div>
+              <figcaption>Answers stream while the screen is locked.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <p class="demo-caption">Screenshots come from Deskgeist's built-in demo server: made-up chats, apps, and a pretend model.</p>
+      </div>
+    </section>
+
+    <section class="section reveal" id="how" aria-label="How it works">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">How it works</p>
+          <h2>Boring security, on purpose.</h2>
+          <p class="sub">One small FastAPI server sits between your devices, Ollama, and your local apps. Your devices only watch.</p>
+        </div>
+
+        <div class="wire-diagram">
+          <div class="node">
+            <p class="node-kicker">Your devices</p>
+            <h3>Web, Mac, Android &amp; CLI</h3>
+            <p>Browser at <code>/app/</code>, macOS app, native Android, plus scripts on <code>/v1</code> and agents on <code>/mcp</code>.</p>
+          </div>
+
+          <div class="wire" aria-hidden="true">
+            <svg viewBox="0 0 120 24" preserveAspectRatio="none">
+              <line x1="0" y1="12" x2="120" y2="12" class="wire-base"/>
+              <line x1="0" y1="12" x2="120" y2="12" class="wire-flow"/>
+            </svg>
+          </div>
+
+          <div class="node node-center">
+            <p class="node-kicker">Deskgeist :8920</p>
+            <h3>FastAPI + SQLite + Gate</h3>
+            <p>Merges chat settings, guards the context window, encrypts connector keys, and pauses writes for your OK.</p>
+          </div>
+
+          <div class="wire" aria-hidden="true">
+            <svg viewBox="0 0 120 24" preserveAspectRatio="none">
+              <line x1="0" y1="12" x2="120" y2="12" class="wire-base"/>
+              <line x1="0" y1="12" x2="120" y2="12" class="wire-flow wire-flow-2"/>
+            </svg>
+          </div>
+
+          <div class="node">
+            <p class="node-kicker">Under your desk</p>
+            <h3>Ollama GPU &amp; MCP apps</h3>
+            <p>Wakes local models on <code>127.0.0.1:11434</code>, calls your self-hosted apps, and cloud APIs only if you add a key.</p>
+          </div>
+        </div>
+
+        <div class="facts-grid">
+          <div class="fact">
+            <h4>One owner, hashed tokens</h4>
+            <p>The first account owns the server and closes sign-up. Passwords use scrypt; session (<code>dgs_</code>) and API (<code>dgk_</code>) tokens store only SHA-256 hashes.</p>
+          </div>
+          <div class="fact">
+            <h4>Private network, plain HTTP</h4>
+            <p>Keep port <code>8920</code> behind Tailscale, WireGuard, or a TLS reverse proxy — never open to the internet. Cloud models are optional and clearly marked.</p>
+          </div>
+          <div class="fact">
+            <h4>Built for small context windows</h4>
+            <p>When tool lists would eat a third of your window, Deskgeist shows an app index and opens only the connector the model actually needs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="install" aria-label="Install">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Install</p>
+          <h2>Running in three commands.</h2>
+          <p class="sub">You need Docker with Compose v2 on Linux, and <a href="https://ollama.com">Ollama</a> on the same machine.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step-num" aria-hidden="true">1</div>
+            <div class="step-body">
+              <h3>Pull a model that fits your GPU</h3>
+              <p>Qwen3.5 9B is 6.6 GB and runs comfortably on an 8 GB card with a 16k window.</p>
+              <div class="code-box">
+                <pre><code>ollama pull qwen3.5:9b</code></pre>
+                <button type="button" class="copy-btn" data-copy="ollama pull qwen3.5:9b">Copy</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-num" aria-hidden="true">2</div>
+            <div class="step-body">
+              <h3>Clone and start Deskgeist</h3>
+              <p>Chats, attachments and encrypted keys persist in the <code>deskgeist_data</code> Docker volume.</p>
+              <div class="code-box">
+                <pre><code>git clone https://github.com/OpenVibes/deskgeist.git
+cd deskgeist/server && docker compose up -d --build</code></pre>
+                <button type="button" class="copy-btn" data-copy="git clone https://github.com/OpenVibes/deskgeist.git&#10;cd deskgeist/server && docker compose up -d --build">Copy</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-num" aria-hidden="true">3</div>
+            <div class="step-body">
+              <h3>Open the web app, or try the demo first</h3>
+              <p>Open <code>http://my-server:8920/app/</code> to create your owner account. Want to poke around without Ollama or Docker? Run the throwaway demo locally (<code>demo@example.com</code> / <code>demo-password-1</code>):</p>
+              <div class="code-box">
+                <pre><code>pip install -e . && deskgeist demo</code></pre>
+                <button type="button" class="copy-btn" data-copy="pip install -e . && deskgeist demo">Copy</button>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="clients-strip">
+          <div class="client-note">
+            <h3>Native clients</h3>
+            <p>Both ask for your server address on first launch. The Mac DMG isn't notarised yet — open it the first time with right-click → Open.</p>
+          </div>
+          <div class="client-btns">
+            <a class="btn primary" href="https://github.com/OpenVibes/deskgeist/releases/latest/download/Deskgeist-mac.dmg">Deskgeist-mac.dmg</a>
+            <a class="btn" href="https://github.com/OpenVibes/deskgeist/releases/latest/download/Deskgeist-android.apk">Deskgeist-android.apk</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta reveal" aria-label="Download Deskgeist">
+      <div class="wrap final-inner">
+        <img src="assets/mark.svg" alt="" width="56" height="56" class="final-mark">
+        <h2>Put a mind under your desk.</h2>
+        <div class="ctas">
+          <a class="btn primary" href="https://github.com/OpenVibes/deskgeist/releases/latest/download/Deskgeist-mac.dmg">Download for Mac</a>
+          <a class="btn" href="https://github.com/OpenVibes/deskgeist/releases/latest/download/Deskgeist-android.apk">Download Android APK</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icon.svg" alt="" width="24" height="24">
+        <span>Deskgeist</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span>MIT licensed. Part of <a href="https://github.com/OpenVibes">OpenVibes</a>.</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/OpenVibes/deskgeist">GitHub</a>
+        <a href="https://github.com/OpenVibes/deskgeist/releases/latest">Releases</a>
+        <a href="https://github.com/OpenVibes/deskgeist#readme">README</a>
+      </div>
+      <p class="footer-legal">Not affiliated with Ollama, Hugging Face, Apple, Google, OpenAI, Anthropic, or any of the companies named here.</p>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
