@@ -47,5 +47,6 @@ APPS = [
     _a("daytrail", "Daytrail", "What got made each day, and who or which agent made it.", "#E3C08D", 8940, "dtk_"),
     _a("hookmill", "Hookmill", "Post ideas, drafts and a calendar from the day's work.", "#EDE35B", 8930, "hmk_"),
     _a("texloft", "Texloft", "Your LaTeX documents: search, read, edit and build them.", "#9ADCF0", 8950, "txk_"),
+    _a("refgrove", "Refgrove", "Your research papers: search, passages, citations and the map.", "#FF9DB0", 8960, "rgk_"),
     _a("idlebeat", "Idlebeat", "Your coding agents: send them notes and files.", "#C6F36B", 8840, ""),
 ]
