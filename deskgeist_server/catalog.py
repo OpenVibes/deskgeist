@@ -36,7 +36,7 @@ APPS = [
     _a("paperloft", "Paperloft", "Your notes: search, read, write and reorganise pages.", "#FFE14D", 8800, "nsk_"),
     _a("tasteful", "Tasteful", "Your taste library, so answers and designs come out the way you like them.", "#B79CFF", 8820, "tsk_"),
     _a("smartshop", "SmartShop", "Shopping boards with every store's price on one card.", "#FFB02E", 8910, "shk_"),
-    _a("smartmail", "Smart Mail", "The inbox your agents write to: send, ask and read replies.", "#22C7B8", 8770, "smk_"),
+    _a("smartmail", "Ping Mail", "The inbox your agents write to: send, ask and read replies.", "#22C7B8", 8770, "smk_"),
     _a("webyard", "WebYard", "Every web app on your server and whether it is up.", "#4C8DFF", 8780, "wyk_"),
     _a("smartlab", "Smart Lab", "Notebooks, runs and trained models.", "#FF6A2B", 8900, "slk_"),
     _a("printify", "Printify", "Merge, edit and print documents.", "#FF7A45", 8810, "pfk_"),
